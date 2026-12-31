@@ -13,7 +13,11 @@ GitHub Pages doit être activé. Ouvrir l'adresse du site dans Chrome, puis « I
 2. Lire l'analyse et les paris.
 3. Enregistrer la prédiction avant le départ, puis saisir l'arrivée dans Bilan.
 
-## Format CSV
+## Importer toute la journée
+Dans « Courses », un seul CSV avec l'en-tête :
+`date;heure;reunion;course;hippodrome;discipline;longueur;num;nom;musique;cote`
+
+## Format CSV d'une course
 `num;nom;musique;cote;jockey;entraineur;poids;corde;distance;terrain;hippodrome;ferrure;gains;jours;np`
 
 ## Limites

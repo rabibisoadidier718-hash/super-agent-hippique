@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' version '8.5.2' }
+
+android {
+    namespace 'mg.superagent.hippique'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'mg.superagent.hippique'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '1'}"
+    }
+    sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('web').get().asFile] } }
+}
+
+// L'APK embarque le même index.html que le site
+tasks.register('copyWeb', Copy) {
+    from(rootProject.file('..')) { include 'index.html', 'icon-192.png', 'manifest.webmanifest' }
+    into layout.buildDirectory.dir('web')
+}
+preBuild.dependsOn 'copyWeb'
